@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Customer Orders Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Contact</h1>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link is-active" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="contact-title">
+      <div class="card-header">
+        <h2 id="contact-title" class="card-title">Send a message</h2>
+      </div>
+
+      <form id="contactForm" class="controls" action="#" method="post">
+        <div class="field">
+          <label class="label" for="customerName">Full name</label>
+          <input class="input" type="text" id="customerName" name="customerName" required>
+        </div>
+
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" required>
+        </div>
+
+        <div class="field">
+          <label class="label" for="phone">Phone</label>
+          <input class="input" type="tel" id="phone" name="phone">
+        </div>
+
+        <div class="field">
+          <label class="label" for="customerId">Customer ID</label>
+          <input class="input" type="text" id="customerId" name="customerId">
+        </div>
+
+        <div class="field" style="min-width: 100%;">
+          <label class="label" for="reason">Message</label>
+          <textarea class="input" id="reason" name="reason" rows="6" required placeholder="Please describe your inquiry..."></textarea>
+        </div>
+
+        <div class="buttons">
+          <button class="btn" type="submit">Send</button>
+          <button class="btn btn-secondary" type="reset">Clear</button>
+        </div>
+      </form>
+
+      <div id="statusMessage" class="status-message info" aria-live="polite">
+        Please complete the form and send your message.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; 2026 Web Fundamentals</small>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const statusMessage = document.getElementById('statusMessage');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('customerName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const reason = document.getElementById('reason').value.trim();
+
+      if (!name || !email || !reason) {
+        statusMessage.textContent = 'Please fill in the required fields.';
+        statusMessage.className = 'status-message error';
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        statusMessage.textContent = 'Please enter a valid email address.';
+        statusMessage.className = 'status-message error';
+        return;
+      }
+
+      statusMessage.textContent = `Thank you, ${name}. Your message has been received. We will reply to ${email}.`;
+      statusMessage.className = 'status-message success';
+      contactForm.reset();
+    });
+
+    contactForm.addEventListener('reset', () => {
+      statusMessage.textContent = 'Form cleared. Ready for a new message.';
+      statusMessage.className = 'status-message info';
+    });
+  </script>
+</body>
+</html>

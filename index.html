@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Orders Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Customer Orders Dashboard</h1>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link is-active" href="index.html" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="controls-title">
+      <div class="card-header">
+        <h2 id="controls-title" class="card-title">Controls</h2>
+        <p class="muted">Search and select a customer to view their orders.</p>
+      </div>
+
+      <form class="controls" action="#" method="get">
+        <div class="field">
+          <label class="label" for="customerSearch">Search customers</label>
+          <input class="input" type="search" id="customerSearch" name="q"
+                 placeholder="Type a name or country…" autocomplete="off">
+        </div>
+
+        <div class="buttons">
+          <button class="btn" type="button" id="showMoreBtn" disabled>Show more</button>
+          <button class="btn btn-secondary" type="button" id="resetBtn">Reset selection</button>
+        </div>
+      </form>
+
+      <div class="status-row">
+        <p id="customerCounter" class="counter">Counter: 0 customers</p>
+        <p id="statusMessage" class="status" role="status" aria-live="polite">Status: Ready</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card" aria-labelledby="customers-title">
+        <div class="card-header">
+          <h2 id="customers-title" class="card-title">Customers</h2>
+          <p class="muted"><strong id="selectedCustomerLabel">Selected: none</strong></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="customersTable">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Country</th>
+              </tr>
+            </thead>
+            <tbody id="customersTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stack">
+        <section class="card" aria-labelledby="orders-title">
+          <div class="card-header">
+            <h2 id="orders-title" class="card-title">Orders</h2>
+            <p class="muted"><strong id="selectedOrderLabel">Selected: none</strong></p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th class="right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="details-title">
+          <div class="card-header">
+            <h2 id="details-title" class="card-title">Order Details</h2>
+            <p class="muted">Line items and totals</p>
+          </div>
+
+          <div id="orderDetailsPanel">
+            <div class="table-wrap">
+              <table class="table" id="orderDetailsTable">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="right">Qty</th>
+                    <th class="right">Unit</th>
+                    <th class="right">Line</th>
+                  </tr>
+                </thead>
+                <tbody id="orderDetailsTbody"></tbody>
+              </table>
+            </div>
+
+            <p class="total"><strong id="orderTotalLabel">Order total: £0.00</strong></p>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; 2026 Web Fundamentals</small>
+    </div>
+  </footer>
+
+  <script src="sampledata.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
